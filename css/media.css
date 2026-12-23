@@ -1,0 +1,22 @@
+@media screen and (max-width: 640px) {
+  /* navbar */
+}
+@media screen and (min-width: 768px) and(max-width:1024px) {
+}
+@media screen and (min-width: 1024px) and(max-width:1280px) {
+}
+@media screen and (min-width: 1280px) {
+  /* navbar */
+  .navbar .nav-content {
+    /* flex-direction: row; */
+  }
+  .navbar ul {
+    /* flex-direction: row; */
+  }
+  .navbar .nav-content .items {
+    /* display: block; */
+  }
+  .navbar .nav-content .subscription-btn a {
+    /* display: block; */
+  }
+}
