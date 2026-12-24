@@ -1,22 +1,45 @@
 @media screen and (max-width: 640px) {
   /* navbar */
 }
-@media screen and (min-width: 768px) and(max-width:1024px) {
+@media screen and (min-width: 640px) and(max-width:768px) {
+  /* navbar */
 }
-@media screen and (min-width: 1024px) and(max-width:1280px) {
+@media (max-width: 1024px) {
+  /*hero*/
+  #home .hero-img,
+  #home .hero-text {
+    flex-basis: 100%;
+    padding-right: 0;
+  }
+  #home .hero-img {
+    margin-top: 50px;
+    transform: rotate(0deg);
+  }
+}
+@media (max-width: 1280px) {
+  .container {
+    width: 95%;
+  }
+  /* navbar */
+  .nav-content .items,
+  .nav-content .subscription-btn {
+    display: none;
+  }
+  .navbar .menu-icon {
+    display: block;
+  }
+  .navbar .fa-bars {
+    display: flex;
+    padding: 10px 20px;
+    justify-content: center;
+    border-radius: 5px;
+    font-size: 21px;
+    transition: 0.25s;
+  }
+  .navbar .fa-bars:hover {
+    transform: translate(0, -2px);
+  }
 }
 @media screen and (min-width: 1280px) {
   /* navbar */
-  .navbar .nav-content {
-    /* flex-direction: row; */
-  }
-  .navbar ul {
-    /* flex-direction: row; */
-  }
-  .navbar .nav-content .items {
-    /* display: block; */
-  }
-  .navbar .nav-content .subscription-btn a {
-    /* display: block; */
-  }
 }
