@@ -11,6 +11,8 @@ body {
   font-family: "Exo", sans-serif;
   border: solid black 1px;
   color: #000;
+  overflow-x: hidden;
+  background-color: #ffffff;
 }
 a {
   text-decoration: none;
@@ -25,6 +27,7 @@ ul {
 }
 .container {
   width: 85%;
+  max-width: 1200px;
   margin: auto;
 }
 .py-10-20 {
@@ -59,7 +62,7 @@ ul {
   display: flex;
   gap: 24px;
 }
-.warp {
+.wrap {
   flex-wrap: wrap;
 }
 .thin-shadow {
@@ -104,7 +107,9 @@ ul {
 .header {
   position: fixed;
   width: 100%;
-  z-index: 10;
+  z-index: 100;
+  top: 0;
+  left: 0;
 }
 .navbar {
   padding-top: 20px;
@@ -126,9 +131,11 @@ ul {
 }
 .navbar ul {
   flex-wrap: wrap;
+  align-items: center;
 }
 .navbar ul li img {
   width: 13px;
+  display: block;
 }
 .navbar ul .item a {
   font-size: 14px;
@@ -155,6 +162,22 @@ ul {
 }
 .navbar .menu-icon {
   display: none;
+  cursor: pointer;
+}
+.navbar .menu-icon i {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  background-color: #fff;
+  border-radius: 8px;
+  font-size: 20px;
+  color: #000;
+  transition: transform 0.2s ease;
+}
+.navbar .menu-icon i:hover {
+  transform: translate(2px, 2px);
 }
 
 /* hero section */
@@ -198,10 +221,11 @@ ul {
 #home .content {
   flex-wrap: wrap;
   position: relative;
+  gap: 32px;
 }
 #home .hero-text {
-  flex-basis: 50%;
-  padding-right: 50px;
+  flex: 1;
+  min-width: 300px;
 }
 #home h1 {
   font-size: 72px;
@@ -237,6 +261,7 @@ ul {
 }
 .hero-btns {
   gap: 16px;
+  flex-wrap: wrap;
 }
 .hero-btns .btn-start button,
 .btn-load button,
@@ -247,10 +272,10 @@ ul {
   color: #fff;
   padding: 16px 28px;
   background-color: #000;
-  border: none;
   cursor: pointer;
   transition: transform 0.2s ease;
 }
+
 .hero-btns .btn-watch button {
   font-size: 18px;
   font-weight: 700;
@@ -268,7 +293,8 @@ ul {
   transform: translateX(4px) translateY(4px);
 }
 #home .hero-img {
-  flex-basis: 50%;
+  flex: 1;
+  min-width: 300px;
   height: 400px;
   background-color: #155dfc;
   transition: ease 0.25s;
@@ -307,9 +333,12 @@ ul {
 }
 .article-list {
   flex: 2;
+  min-width: 0;
 }
 #articles .article-title {
   margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 #articles .article-title h2 {
   font-size: 42px;
@@ -326,7 +355,7 @@ ul {
 }
 #articles .article-card {
   background-color: #ffffff;
-  padding: 28px;
+  padding: 32px;
   margin-bottom: 28px;
   transition: 0.25s;
   align-items: flex-start;
@@ -350,6 +379,7 @@ ul {
   line-height: 14px;
   color: #fff;
   padding: 4px 8px;
+  z-index: 2;
 }
 .badge-new {
   background-color: #fb2c36;
@@ -366,8 +396,19 @@ ul {
   object-fit: cover;
   display: block;
 }
+#articles .card-1:hover h3 {
+  color: #e7000b;
+}
+#articles .card-2:hover h3 {
+  color: #155dfc;
+}
+#articles .card-3:hover h3 {
+  color: #9810fa;
+}
+
 #articles .article-card-content {
   flex: 1;
+  min-width: 0;
 }
 #articles .article-card-content .tag {
   font-size: 11px;
@@ -392,20 +433,22 @@ ul {
   margin-bottom: 10px;
 }
 #articles .article-card-content p {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 400;
-  line-height: 24px;
-  color: #333;
+  line-height: 29px;
+  color: #000;
   margin-bottom: 16px;
 }
 #articles .article-card-footer {
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 #articles .article-card-content .article-card-footer span {
-  font-size: 12px;
-  font-weight: 700;
-  color: #222;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #000;
+  white-space: nowrap;
 }
 #articles .article-card-footer .likes {
   color: #e7000b;
@@ -422,6 +465,7 @@ ul {
 /* Sidebar */
 #articles .article-sidebar {
   flex: 1;
+  min-width: 280px;
   position: sticky;
   top: 100px;
 }
@@ -452,28 +496,38 @@ ul {
   gap: 14px;
 }
 .rank .left-number {
-  font-size: 28px;
+  font-size: 36px;
   font-weight: 900;
-  min-width: 38px;
+  line-height: 40px;
 }
 .num-red {
-  color: #e7000b;
+  color: #fb2c36;
 }
 .num-blue {
-  color: #155dfc;
+  color: #2b7fff;
 }
 .num-purple {
-  color: #9810fa;
+  color: #ad46ff;
 }
 .rank .content h5 {
-  font-size: 16px;
-  font-weight: 800;
-  margin-bottom: 2px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+}
+.red-hover:hover {
+  color: #fb2c36;
+}
+.blue-hover:hover {
+  color: #2b7fff;
+}
+.purple-hover:hover {
+  color: #ad46ff;
 }
 .rank .content p {
-  font-size: 12px;
-  color: #555;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #525252;
 }
 
 .category-items {
@@ -508,6 +562,21 @@ ul {
 .item-5 {
   background-color: #f3e8ff;
 }
+.item-1:hover {
+  background-color: #ffdf20;
+}
+.item-2:hover {
+  background-color: #7bf1a8;
+}
+.item-3:hover {
+  background-color: #fda5d5;
+}
+.item-4:hover {
+  background-color: #8ec5ff;
+}
+.item-5:hover {
+  background-color: #dab2ff;
+}
 
 /* MEET THE AUTHORS */
 #authors {
@@ -531,19 +600,23 @@ ul {
   background-color: #e7000b;
   transform: rotate(-15deg);
 }
-.authors-grid {
+.authors {
   align-items: stretch;
   position: relative;
   z-index: 2;
 }
 .author-card {
-  flex: 1;
+  padding: 16px;
+  width: 33.33%;
+}
+.author-card .inner {
   padding: 36px 28px;
   text-align: center;
   position: relative;
   transition: 0.25s;
+  height: 100%;
 }
-.author-card:hover {
+.author-card .inner:hover {
   transform: translate(-3px, -3px);
 }
 .author-bg-1 {
@@ -633,19 +706,20 @@ ul {
 }
 .community-left {
   flex: 1;
+  min-width: 0;
 }
 .community-left h3 {
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 900;
-  line-height: 38px;
+  line-height: 40px;
   margin-bottom: 20px;
 }
 .community-desc {
   background-color: #fff;
   padding: 20px;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 26px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 33px;
   margin-bottom: 28px;
 }
 .community-features {
@@ -686,6 +760,7 @@ ul {
 
 .community-right {
   flex: 1;
+  min-width: 0;
   background-color: #fff;
   padding: 32px;
   display: flex;
@@ -709,10 +784,11 @@ ul {
 .test-bg-3 {
   background-color: #faf5ff;
 }
+
 .testimonial-card p {
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 600;
-  line-height: 22px;
+  line-height: 29px;
   margin-bottom: 14px;
 }
 .testimonial-author {
@@ -723,15 +799,18 @@ ul {
   width: 44px;
   height: 44px;
   object-fit: cover;
+  flex-shrink: 0;
 }
 .testimonial-author h5 {
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
 }
 .testimonial-author span {
-  font-size: 12px;
-  color: #555;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #525252;
 }
 
 /* FOOTER */
@@ -756,18 +835,19 @@ ul {
   margin-bottom: 20px;
 }
 .logo-icon {
-  width: 40px;
-  height: 40px;
+  width: 64px;
+  height: 64px;
   background-color: #fff;
   color: #000;
-  font-size: 18px;
+  font-size: 23px;
+  flex-shrink: 0;
 }
 .footer-logo h3 {
-  font-size: 22px;
+  font-size: 30px;
   font-weight: 900;
 }
 .footer-brand p {
-  font-size: 14px;
+  font-size: 18px;
   line-height: 24px;
   color: #d4d4d4;
 }
@@ -796,7 +876,7 @@ ul {
   flex: 1.2;
 }
 .footer-newsletter p {
-  font-size: 14px;
+  font-size: 18px;
   line-height: 22px;
   color: #d4d4d4;
   margin-bottom: 18px;
@@ -807,7 +887,6 @@ ul {
   background-color: #000;
   border: 2px solid #fff;
   color: #fff;
-  font-family: "Exo", sans-serif;
   font-weight: 600;
   margin-bottom: 14px;
   outline: none;
@@ -818,26 +897,31 @@ ul {
 .footer-newsletter button {
   width: 100%;
   padding: 14px;
-  background-color: #ffd15b;
+  background-color: #ffdf20;
   color: #000;
   border: none;
-  font-family: "Exo", sans-serif;
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
   transition: 0.2s;
+  box-shadow: inset -3px -3px #ca9f00;
 }
 .footer-newsletter button:hover {
-  background-color: #fff085;
+  background-color: #fdc700;
+  transform: translate(2px, 2px);
 }
 .footer-bottom {
   padding-top: 28px;
   flex-wrap: wrap;
   gap: 16px;
 }
-.footer-bottom p,
+.footer-bottom p {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
 .footer-policy a {
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
   color: #fff;
 }
