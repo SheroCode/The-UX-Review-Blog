@@ -113,6 +113,8 @@ ul {
 }
 .navbar {
   padding-top: 20px;
+  width: 90%;
+  margin: auto;
 }
 .navbar .nav-content {
   background-color: white;
